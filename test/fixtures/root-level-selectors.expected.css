@@ -9,3 +9,10 @@ html:not(#\9):not(#\9):not(#\9) {
 :host:not(#\9):not(#\9):not(#\9) {
 	background: #0f0;
 }
+
+html:not(#\9):not(#\9):not(#\9)[data-whatintent=keyboard] .button:focus,
+html:not(#\9):not(#\9):not(#\9).dark>body,
+:root:not(#\9):not(#\9):not(#\9) .button,
+:not(#\9):not(#\9):not(#\9) html-widget {
+	background: #00f;
+}
