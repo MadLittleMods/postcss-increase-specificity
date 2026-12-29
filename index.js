@@ -12,18 +12,20 @@ function increaseSpecifityOfRule(rule, opts) {
 	rule.selectors = rule.selectors.map(function(selector) {
 		// Apply it to the selector itself if the selector is a `root` level component
 		// `html:not(#\\9):not(#\\9):not(#\\9)`
-		if(
-			selector === 'html' ||
-			selector === ':root' ||
-			selector === ':host' ||
-			selector === opts.stackableRoot
-		) {
-			return selector + opts.stackableRoot.repeat(opts.repeat);
+		var boost = opts.stackableRoot.repeat(opts.repeat);
+		if(selector === ':host' || selector === opts.stackableRoot) {
+			return selector + boost;
+		}
+
+		// A root element has no ancestor. Keep the boost before any pseudo-element.
+		var root = /^(html|:root)(?=[.#:\[\s>+~]|$)/i.exec(selector);
+		if(root) {
+			return root[0] + boost + selector.slice(root[0].length);
 		}
 
 		// Otherwise just make it a descendant (this is what will happen most of the time)
 		// `:not(#\\9):not(#\\9):not(#\\9) .foo`
-		return opts.stackableRoot.repeat(opts.repeat) + ' ' + selector;
+		return boost + ' ' + selector;
 	});
 
 	if(opts.overrideIds) {

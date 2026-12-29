@@ -9,3 +9,10 @@ html {
 :host {
 	background: #0f0;
 }
+
+html[data-whatintent=keyboard] .button:focus,
+html.dark>body,
+:root .button,
+html-widget {
+	background: #00f;
+}
